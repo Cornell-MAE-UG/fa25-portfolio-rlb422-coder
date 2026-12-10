@@ -1,20 +1,18 @@
 ---
 layout: project
-title: Design of a 600 in·lbf Indicating Torque Wrench
+title: Torque Wrench Design
 permalink: /projects/2026-torque-wrench-design/
 description: Hand calculations, material selection, CAD and ANSYS analysis of a 3/8 in drive torque wrench
 image: assets/images/torque-wrench/cad-overall-20in.png
 ---
 
-# Design of a 600 in·lbf Indicating Torque Wrench
-
 ## Project brief
 
-For the MAE 3270 design project, I developed a first-pass, non-ratcheting 3/8 in drive torque wrench for a rated torque of 600 in·lbf. The design target was at least 1 in of handle deflection at rated torque, while considering strength, fatigue, fracture, material cost, weight, machinability, corrosion resistance, and recyclability. My selected material was precipitation-hardened 17-4 PH stainless steel in the H925 condition.
+For MAE 3270, I designed a non-ratcheting 3/8 in drive torque wrench rated for 600 in·lbf, with a target handle deflection of at least 1 in. The selected material is 17-4 PH stainless steel, H925.
 
 ## Design and CAD
 
-The CAD screenshots show a 20 in handle, an enlarged drive-head transition, and detail measurements of 0.74 in, 0.31 in, and 0.50 in. The 0.74 in and 0.31 in labels are shown in separate head views; the screenshots do not establish a complete dimensioned drawing or identify every datum and feature. The model is therefore documented here as a preliminary design rather than a release-ready manufacturing drawing.
+The CAD views show a 20 in handle and head details measuring 0.74 in, 0.31 in, and 0.50 in. This is a preliminary model, not a complete manufacturing drawing.
 
 <figure>
   <img src="{{ '/assets/images/torque-wrench/cad-overall-20in.png' | relative_url }}" alt="CAD model of the torque wrench with a 20 inch handle dimension">
@@ -36,15 +34,15 @@ The CAD screenshots show a 20 in handle, an enlarged drive-head transition, and 
   <figcaption>Drive/head transition detail; the view labels a 0.50 in dimension.</figcaption>
 </figure>
 
-## 5.2.1(3) Loads and boundary conditions
+## Loads and boundary conditions
 
-The applied force follows from the design torque and 20 in moment arm:
+For 600 in·lbf on a 20 in arm, the perpendicular load is 30 lbf:
 
 \[
 F = \frac{T}{L} = \frac{600\;\text{in·lbf}}{20\;\text{in}} = 30\;\text{lbf}.
 \]
 
-The assignment specifies a fixed support over the upper 0.4 in of the drive. The diagram below communicates that support and the perpendicular 30 lbf load at the far end of the handle. It is a schematic reconstructed from the assignment and design notes, not a captured solver setup; the exact selected face and force direction should be checked against the ANSYS model before treating it as a record of the solver inputs.
+The assignment specifies a fixed support over the upper 0.4 in of the drive. The diagram is a schematic of that support and the end load, not a screenshot of the ANSYS setup.
 
 <figure>
   <img src="{{ '/assets/images/torque-wrench/load-boundary-diagram.svg' | relative_url }}" alt="Schematic of the wrench with the upper 0.4 inches of its drive clamped and a 30 pound force applied 20 inches from the drive">
@@ -53,7 +51,10 @@ The assignment specifies a fixed support over the upper 0.4 in of the drive. The
 
 ## Material: 17-4 PH stainless steel, H925
 
-Values below are from the Granta property screenshots and the supplied chart reading. Ranges are retained where the database showed ranges; representative values used in the design notes are identified separately.
+Selected values: Young’s modulus 28.6–30 × 10⁶ psi, yield strength 164 ksi, fracture toughness 71.3–87.1 ksi√in, density 0.281–0.283 lb/in³. Full Granta values are available below.
+
+<details markdown="1">
+<summary>Show full material property data</summary>
 
 ### Mechanical properties
 
@@ -98,18 +99,20 @@ Values below are from the Granta property screenshots and the supplied chart rea
 | Price | $2.99–$3.36/lb |
 | Price per unit volume | $1,450–$1,650/ft³ |
 
-The material-selection record lists **good machinability**, **excellent corrosion resistance**, and **recyclable**. Corrosion resistance is a rating for the stated material and database context, not a claim that the alloy is immune to corrosion in every service environment.
+</details>
 
-## 5.2.1(4–5) ANSYS results
+**Good machinability · Excellent corrosion resistance · Recyclable**
 
-The provided ANSYS deformation result reports a maximum total deformation of **1.4668 in** at the loaded end and a minimum of zero at the constrained end. This exceeds the 1 in deflection target by 0.4668 in (about 46.7%). The result is total deformation; interpreting it as the handle’s displacement relative to the drive assumes that the specified drive support was fixed as intended.
+## ANSYS results
+
+Maximum total deformation is **1.4668 in** at the loaded end, above the 1 in target.
 
 <figure>
   <img src="{{ '/assets/images/torque-wrench/ansys-total-deformation.png' | relative_url }}" alt="ANSYS total deformation contour in inches, ranging from zero at the constrained end to 1.4668 inches at the loaded end">
   <figcaption>ANSYS total deformation, in inches. Maximum: 1.4668 in.</figcaption>
 </figure>
 
-The provided stress result is **Normal Stress (X Axis)** in the global coordinate system. Its plotted maximum is **6,992.3 psi (6.9923 ksi)**. Because the result is specifically the X-axis normal-stress component, this value is reported as shown; it does not by itself establish the maximum principal stress or the largest absolute normal-stress component over all directions. A maximum-principal or equivalent all-direction normal-stress result would be needed for an unambiguous “maximum normal stress anywhere” comparison.
+The stress plot shows **6,992.3 psi (6.9923 ksi)** maximum **global X-axis normal stress**. This is one stress component, not the global maximum principal stress.
 
 <figure>
   <img src="{{ '/assets/images/torque-wrench/ansys-x-normal-stress.png' | relative_url }}" alt="ANSYS global X-axis normal stress contour in psi, showing a maximum of 6,992.3 psi">
@@ -122,36 +125,36 @@ The provided stress result is **Normal Stress (X Axis)** in the global coordinat
 | Maximum displayed X-axis normal stress | 6,992.3 psi (6.9923 ksi) |
 | Applied load corresponding to rated torque | 30 lbf at 20 in (600 in·lbf) |
 
-Using 164 ksi yield strength and 6.9923 ksi as a provisional stress comparison gives a yield ratio of about **23.5**. This is not a verified factor of safety because the displayed stress is only one normal-stress component and the solver’s full stress state and mesh convergence are not provided. Likewise, the single static result does not independently certify the specified fully reversed fatigue life or crack-growth requirement.
+Comparing that component with the 164 ksi yield strength gives a provisional ratio of **23.5**, not a verified factor of safety. The static plots alone do not verify fatigue life or crack-growth resistance.
 
-## 5.2.1(6) Weight, cost, and material considerations
+## Weight and cost
 
-The CAD volume is **5.094 in³**. Using the selected Granta density of **0.281 lb/in³**, the CAD-based mass is:
+CAD volume is **5.094 in³**. At **0.281 lb/in³**, estimated mass is **1.43 lb**:
 
 \[
 W = \rho V = 0.281\;\text{lb/in}^3 \times 5.094\;\text{in}^3 = 1.4314\;\text{lb} \approx 1.43\;\text{lb}.
 \]
 
-At the Granta material-price range of $2.99–$3.36/lb, the estimated raw material cost is **$4.28–$4.81** (approximately $4.28 at the low end and $4.81 at the high end). These estimates exclude machining, heat treatment, finishing, assembly, calibration, and scrap. The CAD mass is about 4% below the 1.49 lb hand estimate, which used a uniform 16 × 1.5 × 0.22 in blade approximation; the tapered section removes some blade material, partly offset by the head and drive.
+At $2.99–$3.36/lb, raw material cost is **$4.28–$4.81**, excluding manufacturing and finishing. The CAD mass is about 4% below the 1.49 lb hand estimate, which assumed a uniform blade.
 
-## 5.2.2 Reflection
+## Reflection
 
-### 1. Other factors for a manufactured product
+### Product design considerations
 
-I would consider the full life-cycle cost, material and machining scrap, heat-treatment energy, packaging, repairability, and end-of-life recycling. For safety and reliability, I would assess overload behavior, fatigue hot spots, corrosion and wear, grip comfort, pinch hazards, calibration stability, and how the wrench indicates that the target torque has been reached. A commercial design would also need production tolerances, quality-control checks, and testing across realistic use conditions. Appearance and clear, durable markings would matter because users need to read and operate the tool quickly.
+I would consider life-cycle cost, manufacturing scrap, repairability, and recycling, along with overload safety, fatigue, corrosion, grip comfort, calibration stability, and readable markings. Production tolerances and testing under realistic use would also matter.
 
-### 2. Additional information and skills
+### Knowledge and skills to develop
 
-I would need deeper knowledge of torque-wrench mechanisms and metrology, calibration and measurement uncertainty, fatigue and fracture under realistic load histories, heat treatment of 17-4 PH, detailed manufacturing methods, and tolerance stack-ups at the drive. I would also need to understand applicable product-safety and torque-tool standards, supplier pricing, inspection plans, and how to validate a finite-element model against physical tests.
+I would deepen my knowledge of torque-wrench mechanisms, metrology, calibration uncertainty, fatigue and fracture, 17-4 PH heat treatment, manufacturing tolerances, product standards, and validation of FEA against physical tests.
 
-### 3. How I would acquire the knowledge
+### How I would learn
 
-I would start with authoritative engineering texts, material-manufacturer data, Granta records, and the relevant standards. I would ask metrology, manufacturing, and materials specialists to review the assumptions, then build prototypes and compare instrumented tests with the hand and finite-element models. Working with experienced engineers and technicians would help reveal practical issues that a database or simulation alone cannot show. I would record the test methods and results so later design decisions are traceable.
+I would use engineering texts, material data, and standards, then consult metrology, manufacturing, and materials specialists. I would build prototypes, compare tests with the hand and FEA models, and document the results.
 
-### 4. Why lifelong learning matters
+### Lifelong learning
 
-Engineering decisions depend on materials, manufacturing processes, standards, and analysis tools that continue to change. Lifelong learning helps engineers recognize when an old assumption no longer fits a new problem and gives them a way to check their work against current evidence. I plan to keep learning through project work, feedback from more experienced colleagues, technical courses and professional resources, and by testing my calculations against real measurements.
+Materials, processes, standards, and tools change. I plan to keep learning through projects, feedback from experienced colleagues, technical courses, and comparison of calculations with real measurements.
 
 ## Design evidence and remaining verification
 
-This is a first design iteration, not a certified torque wrench. Before using it as a final design record, I would verify the ANSYS face selections and load direction, obtain the all-direction or principal stress result and a mesh-convergence check, and complete the 0.04 in crack-growth and fully reversed 10⁵-cycle fatigue assessments with the appropriate stress quantities and assumptions. The static contour shown here alone does not establish those requirements.
+This is a first design iteration. Final verification should confirm the ANSYS load setup, global/principal stress and mesh convergence, plus the specified crack-growth and 10⁵-cycle fatigue limits.
