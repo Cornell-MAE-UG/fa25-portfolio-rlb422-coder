@@ -98,7 +98,7 @@ Values below are from the Granta property screenshots and the supplied chart rea
 | Price | $2.99–$3.36/lb |
 | Price per unit volume | $1,450–$1,650/ft³ |
 
-The design notes selected the alloy for its strength, relatively light weight for its strength, recyclability, reasonable cost per pound, machinability, and corrosion resistance. The exact Granta machinability and fresh-water-resistance ratings are not legible in the materials supplied, so I have not assigned a database rating here. The alloy is corrosion resistant, but that should not be interpreted as immune to corrosion in every service environment.
+The material-selection record lists **good machinability**, **excellent corrosion resistance**, and **recyclable**. Corrosion resistance is a rating for the stated material and database context, not a claim that the alloy is immune to corrosion in every service environment.
 
 ## 5.2.1(4–5) ANSYS results
 
@@ -126,13 +126,13 @@ Using 164 ksi yield strength and 6.9923 ksi as a provisional stress comparison g
 
 ## 5.2.1(6) Weight, cost, and material considerations
 
-The Granta data gives a density of 0.281–0.283 lb/in³ and a material price of $2.99–$3.36/lb. The screenshots do not include the finished model’s volume or mass, so a total wrench weight and material cost cannot be calculated reliably from the evidence available. Once the CAD volume \(V\) in in³ is known:
+The CAD volume is **5.094 in³**. Using the selected Granta density of **0.281 lb/in³**, the CAD-based mass is:
 
 \[
-W = \rho V, \qquad C = W\,c_{lb},
+W = \rho V = 0.281\;\text{lb/in}^3 \times 5.094\;\text{in}^3 = 1.4314\;\text{lb} \approx 1.43\;\text{lb}.
 \]
 
-where \(W\) is in pounds and \(c_{lb}\) is the material price per pound. These estimates exclude machining, heat treatment, finishing, assembly, calibration, and scrap. The selected stainless alloy is recyclable and was chosen for corrosion resistance and machinability; the exact database categories should be added when the Granta ratings are available.
+At the Granta material-price range of $2.99–$3.36/lb, the estimated raw material cost is **$4.28–$4.81** (approximately $4.28 at the low end and $4.81 at the high end). These estimates exclude machining, heat treatment, finishing, assembly, calibration, and scrap. The CAD mass is about 4% below the 1.49 lb hand estimate, which used a uniform 16 × 1.5 × 0.22 in blade approximation; the tapered section removes some blade material, partly offset by the head and drive.
 
 ## 5.2.2 Reflection
 
@@ -154,4 +154,4 @@ Engineering decisions depend on materials, manufacturing processes, standards, a
 
 ## Design evidence and remaining verification
 
-This is a first design iteration, not a certified torque wrench. Before using it as a final design record, I would verify the ANSYS face selections and load direction, obtain the all-direction or principal stress result and a mesh-convergence check, calculate the final CAD volume/mass, and confirm the Granta machinability and fresh-water-resistance ratings. The 0.04 in crack-growth assessment and fully reversed 10⁵-cycle fatigue assessment also require the appropriate stress quantities and crack/fatigue assumptions, not just the static contour shown here.
+This is a first design iteration, not a certified torque wrench. Before using it as a final design record, I would verify the ANSYS face selections and load direction, obtain the all-direction or principal stress result and a mesh-convergence check, and complete the 0.04 in crack-growth and fully reversed 10⁵-cycle fatigue assessments with the appropriate stress quantities and assumptions. The static contour shown here alone does not establish those requirements.
