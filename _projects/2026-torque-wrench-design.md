@@ -8,11 +8,13 @@ image: assets/images/torque-wrench/cad-overall-20in.png
 
 ## Project brief
 
-For MAE 3270, I designed a non-ratcheting 3/8 in drive torque wrench rated for 600 in·lbf, with a target handle deflection of at least 1 in. The selected material is 17-4 PH stainless steel, H925.
+I designed a non-ratcheting 3/8 in drive torque wrench rated for 600 in·lbf, with a target handle deflection of at least 1 in. Using 17-4 PH stainless steel, H925, I aimed for a lightweight affordable design for everyday use. 
+
+
 
 ## Design and CAD
 
-The CAD views show a 20 in handle and head details measuring 0.74 in, 0.31 in, and 0.50 in. This is a preliminary model, not a complete manufacturing drawing.
+My dimensions are a 20 in handle 0.74 height, 0.31 width, and 0.50 in head for height and width. 
 
 <figure>
   <img src="{{ '/assets/images/torque-wrench/cad-overall-20in.png' | relative_url }}" alt="CAD model of the torque wrench with a 20 inch handle dimension">
@@ -36,13 +38,7 @@ The CAD views show a 20 in handle and head details measuring 0.74 in, 0.31 in, a
 
 ## Loads and boundary conditions
 
-For 600 in·lbf on a 20 in arm, the perpendicular load is 30 lbf:
-
-\[
-F = \frac{T}{L} = \frac{600\;\text{in·lbf}}{20\;\text{in}} = 30\;\text{lbf}.
-\]
-
-The assignment specifies a fixed support over the upper 0.4 in of the drive. The diagram is a schematic of that support and the end load, not a screenshot of the ANSYS setup.
+For 600 in·lbf on a 20 in arm resulting in a perpendicular load is 30 lbf:
 
 <figure>
   <img src="{{ '/assets/images/torque-wrench/load-boundary-diagram.svg' | relative_url }}" alt="Schematic of the wrench with the upper 0.4 inches of its drive clamped and a 30 pound force applied 20 inches from the drive">
@@ -125,35 +121,31 @@ The stress plot shows **6,992.3 psi (6.9923 ksi)** maximum **global X-axis norma
 | Maximum displayed X-axis normal stress | 6,992.3 psi (6.9923 ksi) |
 | Applied load corresponding to rated torque | 30 lbf at 20 in (600 in·lbf) |
 
-Comparing that component with the 164 ksi yield strength gives a provisional ratio of **23.5**, not a verified factor of safety. The static plots alone do not verify fatigue life or crack-growth resistance.
+with the maximum stress is 6.9923 ksi. Using a 164 ksi yield strength gives a yield safety factor of 23.45. For a 0.04 in single-edge crack with \(Y=1.12\) and the lower-bound fracture toughness of 71.3 ksi√in, the crack-growth safety factor is 25.68. Using the lower-bound fatigue strength of 77 ksi at \(10^5\) cycles gives a fatigue safety factor of 11.01. These exceed the required factors of 2.0 for yield, 2.0 for crack growth, and 1.5 for fatigue.
 
 ## Weight and cost
 
-CAD volume is **5.094 in³**. At **0.281 lb/in³**, estimated mass is **1.43 lb**:
+My CAD volume is **5.094 in³**. At **0.281 lb/in³**, my estimated mass is **1.43 lb**:
 
-\[
-W = \rho V = 0.281\;\text{lb/in}^3 \times 5.094\;\text{in}^3 = 1.4314\;\text{lb} \approx 1.43\;\text{lb}.
-\]
-
-At $2.99–$3.36/lb, raw material cost is **$4.28–$4.81**, excluding manufacturing and finishing. The CAD mass is about 4% below the 1.49 lb hand estimate, which assumed a uniform blade.
+At $2.99–$3.36/lb, raw material cost is **$4.28–$4.81**, excluding manufacturing and finishing. The CAD mass is about 4% below the 1.49 lb hand estimate, where I assumed a uniform blade.
 
 ## Reflection
 
 ### Product design considerations
 
-I would consider life-cycle cost, manufacturing scrap, repairability, and recycling, along with overload safety, fatigue, corrosion, grip comfort, calibration stability, and readable markings. Production tolerances and testing under realistic use would also matter.
+I would consider life-cycle cost, manufacturing scrap, repairability, and recycling. Along with this, fatigue, corrosion, grip comfort, calibration stability, and readable markings. Production tolerances and testing under realistic use would also matter.
 
 ### Knowledge and skills to develop
 
-I would deepen my knowledge of torque-wrench mechanisms, metrology, calibration uncertainty, fatigue and fracture, 17-4 PH heat treatment, manufacturing tolerances, product standards, and validation of FEA against physical tests.
+With this project behind me there are many things that I would do differntly with my newfound knowledge. Proper and efficient use of fusion 360 is a neccesity to increase efficency and be able to produce prototypes on time along with searching for materials using granta.
 
 ### How I would learn
 
-I would use engineering texts, material data, and standards, then consult metrology, manufacturing, and materials specialists. I would build prototypes, compare tests with the hand and FEA models, and document the results.
+I would use engineering texts, material data, and standards, then consult metrology, manufacturing, and materials specialists. I would build prototypes, compare tests with the hand and FEA models, and document the results. Most importantly is using caluculations and then balancing them with real life results, such as from ansys, to effectivly create a useable design in the real world. 
 
 ### Lifelong learning
 
-Materials, processes, standards, and tools change. I plan to keep learning through projects, feedback from experienced colleagues, technical courses, and comparison of calculations with real measurements.
+Materials, processes, standards, and tools change. I plan to keep learning through projects, feedback from experienced colleagues, technical courses, and comparison of calculations with real measurements. Working with peers to sharpen your skills is also a great way to improve as our learning and advice pushes each other to go forward and push for betterment. 
 
 ## Design evidence and remaining verification
 
